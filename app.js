@@ -1006,7 +1006,7 @@ document.addEventListener('keydown', e => {
   try { await load(); } catch (e) { toast('Storage broke: ' + e.message, 8000); }
   render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
   // shared in from another app
   const qs = new URLSearchParams(location.search);
   const shared = qs.get('url') || ((qs.get('text') || '').match(/https?:\/\/\S+/) || [])[0];

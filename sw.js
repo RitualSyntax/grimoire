@@ -1,5 +1,5 @@
 // offline cache. bump V when shipping changes
-const V = 'grimoire-v5';
+const V = 'grimoire-v6';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/redaction50.woff2', 'fonts/spectral.woff2', 'fonts/spectral-600.woff2', 'fonts/plexmono.woff2', 'fonts/plexmono-600.woff2'];
 
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin || !u.pathname.includes('/grimoire')) return;
-  e.respondWith(fetch(r).then(res => {
+  e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => {
     const cp = res.clone();
     caches.open(V).then(c => c.put(r, cp));
     return res;
